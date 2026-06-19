@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>修正依頼 仕分けくん</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== ヘッダーエリア ===== -->
+  <header class="app-header">
+    <h1 class="app-title">修正依頼 仕分けくん</h1>
+    <p class="app-description">
+      クライアントから届いた修正依頼文を貼り付けると、担当別・種別別に整理します。
+    </p>
+  </header>
+
+  <main class="app-main">
+    <!-- ===== 入力エリア ===== -->
+    <section class="input-section">
+      <label class="section-label" for="requestInput">修正依頼文の入力</label>
+      <textarea
+        id="requestInput"
+        class="request-input"
+        rows="10"
+        placeholder="クライアントから届いた修正依頼文をここに貼り付けてください。&#10;例：&#10;TOPページのメインビジュアルを明るい印象にしたいです。&#10;お問い合わせボタンをもっと目立たせてください。&#10;スマホで診療時間表が見づらいので調整をお願いします。"
+      ></textarea>
+
+      <!-- ===== 操作ボタン ===== -->
+      <div class="button-row">
+        <button id="analyzeBtn" class="btn btn-primary" type="button">整理する</button>
+        <button id="sampleBtn" class="btn" type="button">サンプル文章を入力</button>
+        <button id="copyMarkdownBtn" class="btn" type="button">Markdownでコピー</button>
+        <button id="copyCsvBtn" class="btn" type="button">CSVでコピー</button>
+        <button id="resetBtn" class="btn btn-reset" type="button">リセット</button>
+      </div>
+
+      <!-- エラーメッセージ / コピー完了メッセージの表示領域 -->
+      <p id="errorMessage" class="error-message" role="alert"></p>
+      <p id="copyMessage" class="copy-message" role="status"></p>
+    </section>
+
+    <!-- ===== 集計エリア ===== -->
+    <section id="summarySection" class="summary-section" hidden>
+      <h2 class="section-heading">集計</h2>
+      <ul class="summary-list">
+        <li class="summary-item">総タスク数：<span id="sumTotal">0</span></li>
+        <li class="summary-item">デザイン修正：<span id="sumDesign">0</span></li>
+        <li class="summary-item">テキスト修正：<span id="sumText">0</span></li>
+        <li class="summary-item">コーディング修正：<span id="sumCoding">0</span></li>
+        <li class="summary-item">画像差し替え：<span id="sumImage">0</span></li>
+        <li class="summary-item">確認事項：<span id="sumNote">0</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== 結果表示エリア ===== -->
+    <section id="resultSection" class="result-section" hidden>
+      <h2 class="section-heading">整理結果</h2>
+      <div class="table-wrapper">
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th class="col-no">No</th>
+              <th>修正内容</th>
+              <th>種別</th>
+              <th>担当</th>
+              <th>優先度</th>
+              <th>確認事項</th>
+            </tr>
+          </thead>
+          <tbody id="resultTableBody">
+            <!-- JavaScriptで行を生成します -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>発表デモ用の簡易版です。分類はキーワードベースのため、最終確認は人間が行ってください。</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
